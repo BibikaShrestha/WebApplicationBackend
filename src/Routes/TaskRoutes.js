@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const TaskController = require('../controllers/TaskController');
+const TaskController = require('../Controller/TaskController');
 
 router.get('/', TaskController.getAllTasks);
 router.get('/:id', TaskController.getTaskById);

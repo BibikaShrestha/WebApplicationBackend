@@ -2,7 +2,7 @@ const TaskModel = require('../models/TaskModel');
 
 const getAllTasks = async (req, res) => {
     try {
-        const tasks = TaskModel.getAllTasks();
+        const tasks = await TaskModel.find();
         res.status(200).json(tasks);
     } catch (error) {
         res.status(500).json({ message: 'Error retrieving tasks', error });
@@ -11,7 +11,7 @@ const getAllTasks = async (req, res) => {
 
 const getTaskById = async (req, res) => {
     try {
-        const task = TaskModel.getTaskById(req.params.id);
+        const task = await TaskModel.findById(req.params.id);
         if (task) {
             res.status(200).json(task);
         } else {
@@ -24,7 +24,7 @@ const getTaskById = async (req, res) => {
 
 const createTask = async (req, res) => {
     try {
-        const newTask = TaskModel.createTask(req.body);
+        const newTask = await TaskModel.create(req.body);
         res.status(201).json(newTask);
     } catch (error) {
         res.status(500).json({ message: 'Error creating task', error });
@@ -33,7 +33,7 @@ const createTask = async (req, res) => {
 
 const updateTask = async (req, res) => {
     try {
-        const updatedTask = TaskModel.updateTask(req.params.id, req.body);
+        const updatedTask = await TaskModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
         if (updatedTask) {
             res.status(200).json(updatedTask);
         } else {
@@ -46,7 +46,7 @@ const updateTask = async (req, res) => {
 
 const deleteTask = async (req, res) => {
     try {
-        const deletedTask = TaskModel.deleteTask(req.params.id);
+        const deletedTask = await TaskModel.findByIdAndDelete(req.params.id);
         if (deletedTask) {
             res.status(200).json(deletedTask);
         } else {

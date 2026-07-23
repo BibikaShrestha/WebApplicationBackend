@@ -1,10 +1,14 @@
 const express = require("express");
-const router = express.Router();
+const connectDB = require("./src/config/db");
+connectDB();
+const cors = require("cors");
+const app = express();
+app.use(cors());
+const TaskRoutes = require('./src/Routes/TaskRoutes');
+app.use(express.json());
 
-const TaskRoutes = require("./routes/TaskRoutes");
-app.use("/api/tasks", TaskRoutes);
+app.use('/task', TaskRoutes);
 
-app.use("/task", TaskRoutes);
 
 app.listen(5000, () => {
   console.log("Server is running on port 5000");
