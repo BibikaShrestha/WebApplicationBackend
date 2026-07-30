@@ -1,38 +1,49 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const passport = require('passport');
-const jwt = require('jsonwebtoken');
-const AuthController = require('../Controller/AuthController');
-require('dotenv').config();
+const passport = require("passport");
+const jwt = require("jsonwebtoken");
+const AuthController = require("../Controller/AuthController");
+require("dotenv").config();
 const frontend_url = process.env.FRONTEND_URL;
 
 // Register route
-router.post('/register', AuthController.registerUser);
+router.post("/register", AuthController.registerUser);
 
 // Login route
-router.post('/login', AuthController.loginUser);
+router.post("/login", AuthController.loginUser);
 
-// Google OAuth routes
-router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'], session: false }));
+// Google OAuth routess
+router.get(
+  "/google",
+  passport.authenticate("google", {
+    scope: ["profile", "email"],
+    session: false,
+  }),
+);
 
 router.get(
-    '/google/callback',
-    passport.authenticate('google', { failureRedirect: '/login', session: false }),
-    (req, res) => {
-        // Successful authentication, generate JWT and send it to the client
-        const token = jwt.sign(
-            { id: req.user._id, email: req.user.email, role: req.user.role },
-            process.env.JWT_SECRET,
-            { expiresIn: '1h' }
-        );
-        const user = {
-            first_name: req.user.first_name,
-            last_name: req.user.last_name,
-            email: req.user.email,
-            role: req.user.role
-        };
-        res.redirect(`${frontend_url}?token=${token}&user=${encodeURIComponent(JSON.stringify(user))}`);
-    }
+  "/google/callback",
+  passport.authenticate("google", {
+    failureRedirect: "/login",
+    session: false,
+  }),
+  (req, res) => {
+    // Successful authentication, generate JWT and send it to the client
+    const token = jwt.sign(
+      { id: req.user._id, email: req.user.email, role: req.user.role },
+      process.env.JWT_SECRET,
+      { expiresIn: "1h" },
+    );
+    const user = {
+      first_name: req.user.first_name,
+      last_name: req.user.last_name,
+      email: req.user.email,
+      role: req.user.role,
+    };
+    res.redirect(
+      `${frontend_url}?token=${token}&user=${encodeURIComponent(JSON.stringify(user))}`,
+    );
+  },
 );
 
 module.exports = router;
